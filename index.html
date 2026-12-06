@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Smart Elderly Care JO - رفيق الجد والجدة للرعاية المنزلية الذكية">
+  <title>رفيق الجد والجدة | Smart Elderly Care</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">♥</div>
+      <div><strong data-i18n="brand">رفيق الجد والجدة</strong><small>Smart Elderly Care JO</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="languageBtn" aria-label="Change language">EN</button>
+      <button class="icon-btn" id="contrastBtn" aria-label="High contrast">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="welcomeScreen" class="welcome-screen">
+      <div class="welcome-copy">
+        <span class="eyebrow" data-i18n="welcomeEyebrow">رعاية أذكى، حياة أكثر أماناً</span>
+        <h1 data-i18n="welcomeTitle">أهلاً بك في رفيق الجد والجدة</h1>
+        <p data-i18n="welcomeText">مساعدك اليومي لتذكّر الأدوية، وشرب الماء، والاطمئنان على سلامتك في المنزل.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="house">⌂</div><div class="heart">♥</div></div>
+      <h2 data-i18n="chooseRole">كيف تريد استخدام التطبيق؟</h2>
+      <div class="role-grid">
+        <button class="role-card elder-role" id="elderRole"><span class="role-icon">👵🏻</span><strong data-i18n="elderRole">أنا كبير السن</strong><small data-i18n="elderSub">أريد متابعة صحتي وسلامتي</small><span class="arrow">←</span></button>
+        <button class="role-card caregiver-role" id="caregiverRole"><span class="role-icon">👨‍👩‍👧</span><strong data-i18n="careRole">أنا مقدم الرعاية</strong><small data-i18n="careSub">أريد الاطمئنان ومتابعة الرعاية</small><span class="arrow">←</span></button>
+      </div>
+      <p class="privacy-note">🔒 <span data-i18n="privacyWelcome">بيانات هذا النموذج التجريبي محفوظة على هذا الجهاز فقط.</span></p>
+    </section>
+
+    <section id="appScreen" class="app-screen hidden">
+      <div class="dashboard-head">
+        <div><button class="back-link" id="switchRole">← <span data-i18n="switchRole">تغيير الواجهة</span></button>
+          <p class="eyebrow" id="roleEyebrow">مساحة كبار السن</p><h1 id="greeting">صباح الخير 👋</h1><p class="muted" data-i18n="dashboardIntro">خطوة صغيرة كل يوم تساعدك على البقاء بصحة وأمان.</p></div>
+        <div class="avatar" id="avatar">👵🏻</div>
+      </div>
+
+      <div id="elderDashboard" class="dashboard">
+        <div class="quick-grid">
+          <button class="quick-card" data-target="medicationPanel"><span class="quick-icon purple">💊</span><strong data-i18n="medTitle">أدويتي</strong><small data-i18n="medShort">مواعيد وتسجيل الجرعات</small></button>
+          <button class="quick-card" data-target="waterPanel"><span class="quick-icon blue">💧</span><strong data-i18n="waterTitle">شرب الماء</strong><small data-i18n="waterShort">تابع أكوابك اليوم</small></button>
+          <button class="quick-card" data-target="safetyPanel"><span class="quick-icon orange">🏠</span><strong data-i18n="safetyTitle">أمان منزلي</strong><small data-i18n="safetyShort">تنبيهات السلامة</small></button>
+          <button class="quick-card" data-target="voicePanel"><span class="quick-icon green">🎙️</span><strong data-i18n="voiceTitle">المساعد الصوتي</strong><small data-i18n="voiceShort">تحدث مع التطبيق</small></button>
+        </div>
+        <div class="emergency-card">
+          <div><span class="emergency-label" data-i18n="emergencyLabel">هل تحتاج إلى مساعدة؟</span><h2 data-i18n="emergencyTitle">الطوارئ بلمسة واحدة</h2><p data-i18n="emergencyText">اضغط لطلب المساعدة من جهة اتصالك المفضلة.</p></div>
+          <button id="sosBtn" class="sos-button"><span>🆘</span><strong data-i18n="sos">اطلب المساعدة</strong></button>
+        </div>
+        <section class="panel" id="medicationPanel">
+          <div class="section-heading"><div><span class="section-kicker">01</span><h2 data-i18n="medTitle">أدويتي</h2></div><span class="pill">💊</span></div>
+          <div class="form-row"><label for="medName" data-i18n="medName">اسم الدواء</label><input id="medName" data-placeholder="medPlaceholder" placeholder="مثال: دواء الضغط"></div>
+          <div class="form-row two"><div><label for="medTime" data-i18n="medTime">وقت التذكير</label><input type="time" id="medTime" value="09:00"></div><div><label for="medDose" data-i18n="medDose">الجرعة / ملاحظة</label><input id="medDose" data-placeholder="dosePlaceholder" placeholder="حبة واحدة"></div></div>
+          <button class="primary-btn" id="addMed">＋ <span data-i18n="addMed">إضافة دواء</span></button>
+          <div id="medList" class="item-list"></div>
+        </section>
+
+        <section class="panel" id="waterPanel">
+          <div class="section-heading"><div><span class="section-kicker">02</span><h2 data-i18n="waterTitle">شرب الماء</h2></div><span class="pill">💧</span></div>
+          <div class="water-summary"><div><strong id="waterCount">0</strong><span data-i18n="cupsToday">أكواب اليوم</span></div><div class="water-goal"><span data-i18n="dailyGoal">الهدف اليومي</span><strong id="waterGoalLabel">8</strong></div></div>
+          <div class="progress-track"><div id="waterProgress" class="progress-fill"></div></div>
+          <div class="water-actions"><button class="primary-btn" id="addWater">＋ <span data-i18n="addCup">أضف كوب ماء</span></button><button class="secondary-btn" id="resetWater" data-i18n="reset">إعادة ضبط اليوم</button></div>
+          <p class="small-note" data-i18n="waterDisclaimer">الهدف إرشادي ويمكن تعديله حسب تعليمات الطبيب، خاصة عند وجود قيود على السوائل.</p>
+        </section>
+
+        <section class="panel" id="safetyPanel">
+          <div class="section-heading"><div><span class="section-kicker">03</span><h2 data-i18n="safetyTitle">أمان منزلي</h2></div><span class="pill">🏠</span></div>
+          <div class="safety-list">
+            <label class="safety-item"><input type="checkbox"><span>🔥</span><span data-i18n="gasCheck">تأكد من إطفاء الغاز والموقد بعد الاستخدام</span></label>
+            <label class="safety-item"><input type="checkbox"><span>🚪</span><span data-i18n="doorCheck">تأكد من إغلاق الأبواب والنوافذ</span></label>
+            <label class="safety-item"><input type="checkbox"><span>💡</span><span data-i18n="lightCheck">اترك الممرات مضاءة وخالية من العوائق</span></label>
+            <label class="safety-item"><input type="checkbox"><span>🧹</span><span data-i18n="floorCheck">تأكد أن الأرضية جافة وغير زلقة</span></label>
+          </div>
+          <div class="sensor-demo"><div><strong data-i18n="sensorDemo">محاكاة تنبيه المستشعر</strong><small data-i18n="sensorNote">للتجربة التعليمية فقط، لا يوجد اتصال فعلي بمستشعرات المنزل.</small></div><button class="secondary-btn" id="sensorBtn" data-i18n="testAlert">اختبار تنبيه</button></div>
+        </section>
+
+        <section class="panel" id="voicePanel">
+          <div class="section-heading"><div><span class="section-kicker">04</span><h2 data-i18n="voiceTitle">المساعد الصوتي</h2></div><span class="pill">🎙️</span></div>
+          <p data-i18n="voicePrompt">اضغط على الميكروفون وقل مثلاً: ذكّرني بشرب الماء، أو كم كوب ماء شربت؟</p>
+          <button class="voice-button" id="voiceBtn"><span>🎙️</span><strong data-i18n="startListening">ابدأ التحدث</strong></button>
+          <p id="voiceResult" class="voice-result" aria-live="polite"></p>
+          <div class="voice-shortcuts"><button class="chip" data-command="water">💧 <span data-i18n="voiceWater">كم شربت ماء؟</span></button><button class="chip" data-command="help">🆘 <span data-i18n="voiceHelp">أريد المساعدة</span></button></div>
+        </section>
+      </div>
+
+      <div id="caregiverDashboard" class="dashboard hidden">
+        <div class="stats-grid">
+          <div class="stat-card"><span>💊</span><strong id="careMedCount">0</strong><small data-i18n="medsAdded">أدوية مسجلة</small></div>
+          <div class="stat-card"><span>💧</span><strong id="careWaterCount">0/8</strong><small data-i18n="waterProgressLabel">تقدم شرب الماء</small></div>
+          <div class="stat-card"><span>🏠</span><strong data-i18n="good">جيد</strong><small data-i18n="homeSafety">قائمة أمان المنزل</small></div>
+        </div>
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-kicker">01</span><h2 data-i18n="careOverview">ملخص الرعاية</h2></div><span class="pill">📋</span></div>
+          <p class="muted" data-i18n="careOverviewText">تابع المعلومات التي أدخلها كبير السن على هذا الجهاز.</p>
+          <div class="care-row"><span>💊 <span data-i18n="medTitle">أدويتي</span></span><strong id="careMedSummary">لا توجد أدوية مسجلة</strong></div>
+          <div class="care-row"><span>💧 <span data-i18n="waterTitle">شرب الماء</span></span><strong id="careWaterSummary">0 من 8 أكواب</strong></div>
+          <div class="care-row"><span>🕒 <span data-i18n="lastUpdated">آخر تحديث</span></span><strong id="lastUpdated">—</strong></div>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-kicker">02</span><h2 data-i18n="contactSettings">جهة اتصال الطوارئ</h2></div><span class="pill">☎️</span></div>
+          <div class="form-row"><label for="contactName" data-i18n="contactName">اسم جهة الاتصال</label><input id="contactName" placeholder="مثال: الابن أحمد"></div>
+          <div class="form-row"><label for="contactPhone" data-i18n="contactPhone">رقم الهاتف مع رمز الدولة</label><input id="contactPhone" type="tel" placeholder="+9627XXXXXXXX" dir="ltr"></div>
+          <button class="primary-btn" id="saveContact" data-i18n="saveContact">حفظ جهة الاتصال</button>
+          <p class="small-note" data-i18n="contactNote">تُحفظ بيانات الاتصال على هذا الجهاز. زر الطوارئ يفتح تطبيق الاتصال أو الرسائل ولا يرسل شيئاً دون تأكيدك.</p>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-kicker">03</span><h2 data-i18n="privacyTitle">الخصوصية والتحكم</h2></div><span class="pill">🔐</span></div>
+          <p data-i18n="privacyText">يجب أن يوافق كبير السن على مشاركة بياناته وموقعه. يمكنه تغيير رأيه أو إيقاف المشاركة في أي وقت.</p>
+          <label class="toggle-row"><span data-i18n="locationConsent">السماح بطلب الموقع عند الطوارئ</span><input type="checkbox" id="locationConsent"></label>
+          <label class="toggle-row"><span data-i18n="reminderConsent">تفعيل التنبيهات داخل التطبيق</span><input type="checkbox" id="reminderConsent" checked></label>
+          <button class="secondary-btn danger-text" id="clearData" data-i18n="clearData">حذف بيانات هذا الجهاز</button>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><span class="section-kicker">04</span><h2 data-i18n="nursingNote">ملاحظة تمريضية</h2></div><span class="pill">🩺</span></div>
+          <p data-i18n="nursingText">هذا التطبيق أداة مساعدة للتذكير والتوعية، ولا يشخّص الحالات أو يغيّر وصفات الأدوية. عند ظهور أعراض طارئة، اطلب المساعدة الطبية فوراً.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="active" id="homeNav"><span>⌂</span><small data-i18n="home">الرئيسية</small></button>
+    <button id="sosNav"><span>🆘</span><small data-i18n="sos">الطوارئ</small></button>
+    <button id="careNav"><span>👨‍👩‍👧</span><small data-i18n="careRole">مقدم الرعاية</small></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="sosModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+    <div class="modal-card"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-icon">🆘</div><h2 id="sosModalTitle" data-i18n="confirmHelp">هل تريد طلب المساعدة؟</h2><p data-i18n="confirmHelpText">سيتم فتح الاتصال بجهة الاتصال المحفوظة. يمكنك إلغاء العملية.</p><div class="modal-actions"><button class="primary-btn" id="confirmSOS" data-i18n="continue">متابعة</button><button class="secondary-btn" id="cancelSOS" data-i18n="cancel">إلغاء</button></div><button class="text-btn" id="shareLocation" data-i18n="shareLocation">مشاركة موقعي (بموافقتي)</button></div>
+  </div>
+  <footer><span>♥ Smart Elderly Care JO</span><span data-i18n="footer">صُمم لدعم الاستقلالية والرعاية الآمنة</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>

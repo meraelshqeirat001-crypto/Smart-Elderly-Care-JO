@@ -1,0 +1,21 @@
+{
+  "name": "Smart Elderly Care JO | رفيق الجد والجدة",
+  "short_name": "رفيق الجد والجدة",
+  "description": "تطبيق توعوي وتفاعلي لدعم سلامة كبار السن والرعاية المنزلية الذكية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f7",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
